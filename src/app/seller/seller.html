@@ -1,0 +1,149 @@
+<app-navbar></app-navbar>
+
+<div class="bg-wrapper">
+  <div class="bg-content container-fluid py-4">
+
+    <!-- Welcome Section -->
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <h2 class="display-6">Welcome, {{currentUser?.username ?? 'Guest'}}</h2>
+        <h5 class="text-muted">Manage your Seller Dashboard</h5>
+      </div>
+    </div>
+
+    <!-- Section Buttons -->
+    <div class="row mb-4 text-center">
+      <div class="col-md-4">
+        <button class="btn btn-outline-primary w-100" (click)="showSection('add')">
+          <i class="fas fa-plus-circle me-2"></i>Add Product
+        </button>
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-outline-success w-100" (click)="showSection('orders')">
+          <i class="fas fa-shopping-bag me-2"></i>Orders Placed
+        </button>
+      </div>
+      <div class="col-md-4">
+        <button class="btn btn-outline-warning w-100" (click)="showSection('myProducts')">
+          <i class="fas fa-boxes me-2"></i>My Products
+        </button>
+      </div>
+    </div>
+
+    <!-- Add Product Section -->
+    <div *ngIf="selectedSection === 'add'" class="fade-section">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title text-primary mb-3">
+            <i class="fas fa-plus-circle me-2"></i>{{ editingProductId ? 'Edit' : 'Add' }} Product
+          </h4>
+
+          <!-- Preview Selected Images -->
+          <div *ngIf="selectedImagePreview" class="mb-3">
+            <label class="form-label">Selected Image:</label>
+            <img [src]="selectedImagePreview" alt="Preview" class="img-thumbnail" style="width:100px; height:100px; object-fit:cover;">
+          </div>
+
+          <div class="mb-3">
+            <label for="images" class="form-label">Product Image</label>
+            <input type="file" id="images" class="form-control" accept="image/*" (change)="onFileSelected($event)">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input type="text" [(ngModel)]="productName" class="form-control" placeholder="Enter product name">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Product Price</label>
+            <input type="number" [(ngModel)]="productPrice" class="form-control" placeholder="Enter product price">
+          </div>
+
+          <button class="btn btn-success me-2" (click)="addOrUpdateProduct()">
+            {{ editingProductId ? 'Update Product' : 'Save Product' }}
+          </button>
+          <button class="btn btn-secondary" (click)="resetForm()">Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders Section -->
+         <div *ngIf="selectedSection === 'orders'" class="fade-section">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title text-primary mb-3">Order Placed</h4>
+<div class="order-card" *ngFor="let o of myOrders">
+  
+  <h3>Order ID: {{ o.id }}</h3>
+  <p><b>Buyer:</b> {{ o.buyerName }}</p>
+ <p><b>Product ID:</b> {{ o.productId }}</p>
+ <p><b>Quantity:</b> {{ o.quantity }}</p>
+ <!-- <p><b>Total Price:</b> {{ o.totalPrice | currency:'INR' }}</p> -->
+  <p><b>Order Date:</b> {{ o.orderDate | date:'medium' }}</p>
+  <p><b>Expected Delivery:</b>
+    {{ o.expectedDelivery ? (o.expectedDelivery | date:'mediumDate') : 'Not set' }}
+  </p>
+
+  <label>Set Delivery Date:</label>
+  <input type="date" [(ngModel)]="o.expectedDelivery">
+
+  <button (click)="updateDelivery(o)">Update Delivery</button>
+
+</div>
+</div></div></div>
+
+    <!-- My Products Section -->
+ <div *ngIf="selectedSection === 'myProducts'" class="fade-section">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h4 class="card-title text-warning mb-3">
+            <i class="fas fa-box-open me-2"></i>My Uploaded Products
+          </h4>
+
+          <div *ngIf="products.length > 0; else noProducts" class="table-responsive">
+            <table class="table table-striped">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Price</th>
+                  <th>Image</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let p of products; index as i">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ p.itemName || 'No name' }}</td>
+                  <td>{{ (p.itemPrice || 0) | currency:'INR' }}</td>
+                  <td>
+                    <img *ngIf="p.imageSrc" [src]="p.imageSrc" 
+                         class="img-thumbnail" 
+                         style="width:50px;height:50px;object-fit:cover;"
+                         alt="{{ p.itemName }}">
+                    <span *ngIf="!p.imageSrc" class="text-muted">No image</span>
+                  </td>
+                  <td>
+                    <button class="btn btn-sm btn-primary me-1" (click)="editProduct(p)">
+                      <i class="fas fa-edit"></i>
+                    </button>
+                    <button class="btn btn-sm btn-danger" (click)="deleteProduct(p.id)">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+      <ng-template #noProducts>
+        <div class="text-center text-muted py-4">
+          <i class="fas fa-box-open fa-3x mb-3"></i>
+          <p>No products uploaded yet.</p>
+        </div>
+      </ng-template>
+    </div>
+</div>
+
+ </div>
+<app-footer></app-footer>

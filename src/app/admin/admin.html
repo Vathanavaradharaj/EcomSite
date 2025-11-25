@@ -1,0 +1,127 @@
+<div class="bg-wrapper">
+  <div class="bg-content">
+    <div class="container-fluid py-4">
+
+      <!-- Header -->
+      <div class="row mb-4">
+        <div class="col-md-6">
+          <h2 class="display-6 text-primary">Admin Dashboard</h2>
+        </div>
+        <div class="col-md-6 text-end">
+          <button class="btn btn-outline-primary" (click)="logout()">
+            <i class="fas fa-sign-out-alt me-2"></i>Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="row mb-4 text-center">
+        <div class="col-md-4">
+          <button class="btn btn-outline-primary w-100" (click)="showSection('users')">
+            <i class="fas fa-users me-2"></i>Users
+          </button>
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-outline-success w-100" (click)="showSection('orders')">
+            <i class="fas fa-shopping-bag me-2"></i>Orders
+          </button>
+        </div>
+        <div class="col-md-4">
+          <button class="btn btn-outline-warning w-100" (click)="showSection('products')">
+            <i class="fas fa-boxes me-2"></i>Products
+          </button>
+        </div>
+      </div>
+
+      <!-- Users Section -->
+      <div *ngIf="selectedSection === 'users'" class="fade-section">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-primary mb-3">
+              <i class="fas fa-user-circle me-2"></i>Registered Users
+            </h4>
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>#</th>
+                  <th>Username</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let user of users; index as i">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ user.username }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div *ngIf="!users?.length" class="text-center text-muted py-3">
+              No users found.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Section -->
+      <div *ngIf="selectedSection === 'orders'" class="fade-section">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-success mb-3">
+              <i class="fas fa-shopping-bag me-2"></i>Orders Placed
+            </h4>
+
+            <div *ngFor="let order of orders" class="mb-3">
+              <h6 class="fw-bold text-primary">{{"Order-Id  " + order.userId }}</h6>
+              <ul *ngIf="order.itemname; else noItems">
+                <li>
+                  {{ order.itemname }} - {{ order.price | currency:'INR' }} x {{ order.quantity }} = {{ order.total | currency:'INR' }}
+                </li>
+              </ul>
+              <ng-template #noItems>
+                <li class="text-muted">No items in this order</li>
+              </ng-template>
+
+              <p><strong>Order Date:</strong> {{ order.orderDate | date:'short' }}</p>
+              <p *ngIf="order.expectedDeliveryDate">
+                <strong>Status:</strong> {{ DaysLeft(order.orderDate, order.expectedDeliveryDate) }}
+              </p>
+              <hr>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Products Section -->
+      <div *ngIf="selectedSection === 'products'" class="fade-section">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h4 class="card-title text-warning mb-3">
+              <i class="fas fa-box-open me-2"></i>Available Products
+            </h4>
+            <table class="table table-striped align-middle">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Product Name</th>
+                  <th>Seller</th>
+                  <th>Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let product of products; index as i">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ product.itemName }}</td>
+                  <td>{{ product.userId }}</td>
+                  <td>{{ product.itemPrice | currency:'INR' }}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div *ngIf="!products?.length" class="text-center text-muted py-3">
+              No products available.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,36 @@
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<nav class="top-navbar">
+  <div class="nav-left">
+    <h3 class="brand">Vintique</h3>
+  </div>
+
+  <div class="nav-right">
+
+    <a routerLink="/home" class="nav-link">
+      <i class="fas fa-home"></i> Home
+    </a>
+
+    <a routerLink="/cart" class="nav-link">
+      <i class="fas fa-shopping-cart me-1"></i> Cart
+    </a>
+
+    <a routerLink="/seller" class="nav-link">
+      <i class="fas fa-store me-1"></i> Sell
+    </a>
+
+    <!-- ⭐ USER AVATAR + USERNAME ⭐ -->
+    <div class="user-info" *ngIf="user">
+      <img 
+        [src]="user.profileImage" 
+        alt="avatar"
+        class="avatar"
+      />
+      <span class="username">{{ user.username }}</span>
+    </div>
+
+    <button class="nav-link logout-btn" (click)="logout()">
+      <i class="fas fa-sign-out-alt me-1"></i> Logout
+    </button>
+  </div>
+</nav>

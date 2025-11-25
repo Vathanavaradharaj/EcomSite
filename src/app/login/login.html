@@ -1,0 +1,19 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Please login to continue</p>
+
+    <label>Username</label>
+    <input type="text" [(ngModel)]="username" />
+
+    <label>Password</label>
+    <input type="password" [(ngModel)]="password" />
+
+    <button class="btn-login" (click)="loginto()">Login</button>
+
+    <p class="switch-text">
+      Don't have an account?
+      <span class="link" (click)="register()">Register</span>
+    </p>
+  </div>
+</div>

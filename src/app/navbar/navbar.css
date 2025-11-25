@@ -1,0 +1,79 @@
+.top-navbar {
+  width: 100%;
+  background: #f3e8d8; /* Soft Beige */
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 5000;
+}
+
+/* .brand {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #6f4e37; 
+  margin: 0;
+} */
+.brand {
+    font-family: 'Great Vibes', cursive; /* Vintage cursive font */
+    font-size: 3rem;                     /* Big size */
+    font-weight: 300;
+    color: #8B5E3C;                      /* Soft brown color */
+    letter-spacing: 2px;                 /* Slight spacing for elegance */
+    text-shadow: 1px 1px 2px #d3c4b0;   /* Optional subtle vintage shadow */
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-link {
+  background: none;
+  border: none;
+  color: #6f4e37;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: 0.2s ease;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  background: #e8d6c3;
+}
+
+.logout-btn {
+  color: #8b3f3f;
+}
+
+.logout-btn:hover {
+  background: #e2b9b9;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 12px;
+}
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+.username {
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}

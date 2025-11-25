@@ -1,0 +1,120 @@
+<div class="register-wrapper">
+  <div class="register-card">
+    <h2 class="register-title">Create Your Account</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <!-- Full Name -->
+      <label>Full Name</label>
+      <input type="text" formControlName="fullname" placeholder="Enter full name" />
+      
+      <!-- Username -->
+      <label>Username *</label>
+      <input type="text" formControlName="username" placeholder="Enter username" />
+      <div class="error" *ngIf="registerForm.get('username')?.touched && registerForm.get('username')?.invalid">
+        Username is required
+      </div>
+
+      <!-- Email -->
+      <label>Email *</label>
+      <input type="email" formControlName="email" placeholder="Enter email" />
+      <div class="error" *ngIf="registerForm.get('email')?.touched && registerForm.get('email')?.invalid">
+        Enter a valid email
+      </div>
+      <div>
+    <label>Gender</label>
+      <select formControlName="gender">
+        <option >Select Gender</option>
+        <option value="Male" >Male</option>
+        <option value="Female">Female</option>
+        <option value="Others">Others</option>
+      </select>
+      </div>
+      <div>
+      <label>DOB</label>
+      <input type="date">
+      </div>
+      <!-- Password -->
+      <label>Password *</label>
+      <input type="password" formControlName="password" placeholder="Enter password" />
+
+      <!-- Confirm Password -->
+      <label>Confirm Password *</label>
+      <input type="password" formControlName="confirmPassword" placeholder="Re-enter password" />
+     <div class="error" *ngIf="registerForm.get('confirmPassword')?.touched && registerForm.get('confirmPassword')?.errors?.['mismatch']">
+  Passwords do not match
+</div>
+
+
+      <!-- Avatar Selection -->
+      <label>Choose Avatar </label>
+      <div class="avatar-list">
+        <img *ngFor="let img of avatarList"
+             [src]="img"
+             (click)="registerForm.patchValue({ profileimage: img })"
+             [class.selected]="registerForm.value.profileimage === img" />
+      </div>
+
+      <!-- Role -->
+      <label>Role *</label>
+      <select formControlName="role">
+        <option value="">Select role</option>
+        <option value="buyer">Buyer</option>
+        <option value="seller">Seller</option>
+      </select>
+
+      <!-- Country -->
+      <label>Country *</label>
+      <select formControlName="country" (change)="onCountryChange()">
+        <option value="">Select country</option>
+        <option value="India">India</option>
+        <option value="Others">Others</option>
+      </select>
+
+      <!-- Other Country -->
+      <div *ngIf="registerForm.get('country')?.value === 'Others'">
+        <label>Enter Country *</label>
+        <input type="text" formControlName="otherCountry" placeholder="Enter your country" />
+      </div>
+
+      <!-- State -->
+      <label *ngIf="registerForm.get('country')?.value !== 'Others'">State *</label>
+      <select *ngIf="registerForm.get('country')?.value !== 'Others'" formControlName="state" (change)="onStateChange()">
+        <option value="">Select state</option>
+        <option *ngFor="let s of states" [value]="s">{{ s }}</option>
+      </select>
+
+      <!-- Other State -->
+      <div *ngIf="registerForm.get('country')?.value === 'Others'">
+        <label>State *</label>
+        <input type="text" formControlName="otherState" placeholder="Enter your state" />
+      </div>
+
+      <!-- City -->
+      <label *ngIf="registerForm.get('country')?.value !== 'Others'">City *</label>
+      <select *ngIf="registerForm.get('country')?.value !== 'Others'" formControlName="city">
+        <option value="">Select city</option>
+        <option *ngFor="let c of cities" [value]="c">{{ c }}</option>
+      </select>
+
+      <!-- Other City -->
+      <div *ngIf="registerForm.get('country')?.value === 'Others'">
+        <label>City *</label>
+        <input type="text" formControlName="otherCity" placeholder="Enter your city" />
+      </div>
+
+      <!-- Terms -->
+      <div class="terms">
+        <input type="checkbox" formControlName="termsAccpted" />
+        <label>I agree to the Terms & Conditions *</label>
+      </div>
+      <div class="error" *ngIf="registerForm.get('termsAccpted')?.touched && registerForm.get('termsAccpted')?.invalid">
+        You must accept the terms
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" [disabled]="registerForm.invalid">Register</button>
+
+    </form>
+  </div>
+</div>

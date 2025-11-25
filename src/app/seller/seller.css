@@ -1,0 +1,237 @@
+/* GLOBAL WRAPPER (Same theme as login & cart) */
+.bg-wrapper {
+    min-height: 100vh;
+    background-color: #f5ede0;
+    background-image: url('https://img.freepik.com/premium-vector/seamless-pattern-cardamom-pastel-background-cute-plant-sketch-ornament-random-texture-template-fabric_186802-1829.jpg');
+    background-repeat: repeat;
+    background-size: 250px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+/* Soft beige overlay */
+.bg-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(245, 237, 224, 0.82);
+    z-index: 0;
+}
+
+.bg-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 20px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* VINTAGE WELCOME TITLE */
+h2.display-6 {
+    color: #8c6a4a !important;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.text-muted {
+    color: #7c6856 !important;
+}
+
+/* SOFT BROWN BUTTONS */
+.btn {
+    border-radius: 10px !important;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Main brown button */
+.btn-primary {
+    background-color: #8c6a4a !important;
+    border-color: #8c6a4a !important;
+}
+.btn-primary:hover {
+    background-color: #6d5035 !important;
+}
+
+/* Outline buttons beige-brown */
+.btn-outline-primary {
+    color: #8c6a4a !important;
+    border-color: #8c6a4a !important;
+}
+.btn-outline-primary:hover {
+    background-color: #8c6a4a !important;
+    color: #fff !important;
+}
+
+/* Green success tone adjusted warm */
+.btn-success {
+    background-color: #7b9e6d !important;
+    border-color: #7b9e6d !important;
+}
+.btn-success:hover {
+    background-color: #638357 !important;
+}
+
+/* Warm warning tone */
+.btn-outline-warning {
+    color: #b48a4a !important;
+    border-color: #b48a4a !important;
+}
+.btn-outline-warning:hover {
+    background-color: #b48a4a !important;
+    color: white !important;
+}
+
+/* CARD */
+.card {
+    border-radius: 18px !important;
+    border: none !important;
+    background: #ffffffcc;
+    backdrop-filter: blur(6px);
+}
+
+/* SECTION ANIMATION */
+.fade-section {
+    animation: fadeIn 0.4s ease-in-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* TABLE */
+table {
+    background: #fff8ef;
+    border-radius: 10px;
+}
+
+.table-light {
+    background-color: #e9ddc9 !important;
+    color: #6d5035 !important;
+}
+
+.table-striped tbody tr:nth-child(odd) {
+    background-color: #f8f1e7 !important;
+}
+
+.table-striped tbody tr:hover {
+    background-color: #f1e8dc !important;
+}
+
+/* ORDER BADGES */
+.badge.bg-info {
+    background-color: #bfa686 !important;
+}
+
+/* Inputs */
+.form-control {
+    background: #fdf8f1 !important;
+    border: 1px solid #c8b198 !important;
+}
+.form-control:focus {
+    border-color: #8c6a4a !important;
+    box-shadow: 0 0 6px rgba(140,106,74,0.4) !important;
+}
+
+/* Product image thumbnails */
+.img-thumbnail {
+    border-radius: 10px;
+    border: 1px solid #c8b198;
+}
+/* Page Wrapper Background */
+.bg-wrapper {
+  min-height: 100vh;
+  background-color: #f5ede0;
+  background-image: url('https://img.freepik.com/premium-vector/seamless-pattern-cardamom-pastel-background-cute-plant-sketch-ornament-random-texture-template-fabric_186802-1829.jpg');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  position: relative;
+}
+
+/* Soft Overlay */
+.bg-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 237, 224, 0.75);
+  pointer-events: none;
+}
+
+.bg-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Change Welcome Text Colors */
+h2.display-6 {
+  color: #8c6a4a !important;  /* brown */
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 600;
+}
+
+.text-muted {
+  color: #6e5947 !important;
+}
+
+/* -------- SECTION BUTTONS (Add/Orders/My Products) -------- */
+button.btn.btn-outline-primary,
+button.btn.btn-outline-success,
+button.btn.btn-outline-warning {
+  border-width: 2px !important;
+  border-radius: 12px !important;
+  padding: 10px 15px !important;
+
+  background: #fdf7ef;
+  color: #7b5a3c !important;  /* brown text */
+  border-color: #b89978 !important;
+
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  transition: 0.3s;
+}
+
+button.btn.btn-outline-primary:hover,
+button.btn.btn-outline-success:hover,
+button.btn.btn-outline-warning:hover {
+  background: #e8dcc5 !important;
+  color: #5e452d !important;
+  border-color: #8c6a4a !important;
+  transform: translateY(-2px);
+}
+
+/* Header Titles (Add Product, Orders, My Products) */
+.card-title {
+  color: #8c6a4a !important;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+/* Cards */
+.card {
+  border-radius: 18px !important;
+  background: #ffffffea !important;
+  backdrop-filter: blur(3px);
+  border: 1px solid #e4d5c2 !important;
+}
+
+/* Tables */
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background: #fbf6ee;
+}
+
+.table-light {
+  background: #efe2cf !important;
+}
+/* Pastel Green for Price Column */
+.table td.text-success,
+.text-success {
+  color: #7ba889 !important;  /* pastel dull green */
+  font-weight: 600;
+}
+.order-id {
+  color: #6f4e37 !important; /* Coffee Brown */
+  font-weight: 700;
+}

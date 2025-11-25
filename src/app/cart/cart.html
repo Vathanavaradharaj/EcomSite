@@ -1,0 +1,109 @@
+<app-navbar></app-navbar>
+
+<div class="bg-wrapper">
+  <div class="bg-content">
+
+    <div class="container-fluid py-4">
+
+      <!-- Header -->
+      <div class="row mb-4 align-items-center">
+        <div class="col">
+          <h2 class="cart-title">Your Cart</h2>
+        </div>
+      </div>
+
+      <!-- Cart Items -->
+      <div class="row">
+        <div class="col-12">
+
+          <div class="cart-card" *ngFor="let item of cartitems">
+            <div class="cart-body row align-items-center">
+
+              <!-- Name + Price -->
+              <div class="col-md-4">
+                <h5 class="item-name">{{ item.productName }}</h5>
+                <p class="item-price">{{ item.price| currency: 'INR' }}</p>
+              </div>
+
+              <!-- Quantity -->
+              <div class="col-md-4">
+                <div class="qty-box">
+
+                  <button class="qty-btn"
+                          (click)="item.quantity = (item.quantity || 1) - 1; updateQuantity(item)">
+                    <i class="fas fa-minus"></i>
+                  </button>
+
+                  <input type="number"
+                         [(ngModel)]="item.quantity"
+                         (ngModelChange)="updateQuantity(item)"
+                         min="1"
+                         class="qty-input">
+
+                  <button class="qty-btn"
+                          (click)="item.quantity = (item.quantity || 1) + 1; updateQuantity(item)">
+                    <i class="fas fa-plus"></i>
+                  </button>
+
+                </div>
+
+                <div class="qty-warning" *ngIf="item.quantity <= 0">
+                  Invalid quantity
+                </div>
+              </div>
+
+              <!-- Total + Buttons -->
+              <div class="col-md-4 text-md-end cart-item">
+                <p class="total-text" *ngIf="item.quantity >= 1">
+                  Total:
+                  {{ (item.quantity * item.price) | currency: 'INR' }}
+                </p>
+
+                <button class="btn-brown" (click)="buyProduct(item)">
+                  <i class="fas fa-shopping-bag me-2"></i>
+                  Buy Now
+                </button>
+
+                <button class="btn-danger-outline ms-2" (click)="removeItem(item)">
+                  <i class="fas fa-trash"></i>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Cart Total -->
+      <div class="row" *ngIf="cartitems.length > 0">
+        <div class="col-12 d-flex justify-content-end">
+          <div class="total-box">
+            <h5>Total Cart Amount</h5>
+            <h3>{{ getCartTotal() | currency: 'INR' }}</h3>
+
+            <button class="btn-brown" (click)="buyAllProducts()">
+              <i class="fas fa-shopping-bag me-2"></i>
+              Buy All
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empty Cart -->
+      <div class="row" *ngIf="!cartitems || cartitems.length === 0">
+        <div class="col-12 text-center py-5">
+          <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+          <h3 class="text-muted">Your cart is empty</h3>
+
+          <button class="btn-brown mt-3" (click)="goBack()">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<app-footer></app-footer>

@@ -1,0 +1,31 @@
+
+/* ================================
+   GLOBAL AESTHETIC BACKGROUND
+   (Apply to all pages)
+================================= */
+
+.bg-wrapper {
+  min-height: 100vh;
+  background-color: #f5ede0; /* soft beige */
+  background-image: url('https://img.freepik.com/premium-vector/seamless-pattern-cardamom-pastel-background-cute-plant-sketch-ornament-random-texture-template-fabric_186802-1829.jpg');
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  background-attachment: fixed;
+  position: relative;
+}
+
+/* Light overlay to soften pattern */
+.bg-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 237, 224, 0.8);
+  /* backdrop-filter: blur(2px); */
+  z-index: 0;
+}
+
+/* Ensures page content is above overlay */
+.bg-content {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,151 @@
+/* Background (same as login + home) */
+.bg-wrapper {
+  min-height: 100vh;
+  background-color: #f5ede0;
+  background-image: url("https://img.freepik.com/premium-vector/seamless-pattern-cardamom-pastel-background-cute-plant-sketch-ornament-random-texture-template-fabric_186802-1829.jpg");
+  background-repeat: repeat;
+  background-size: 180px;
+  position: relative;
+  font-family: "Poppins", sans-serif;
+}
+
+.bg-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 237, 224, 0.85);
+}
+
+.bg-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Page Title */
+.cart-title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #6d4f35;
+}
+
+/* Cart Card */
+.cart-card {
+  background: #fffaf3;
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.12);
+  transition: transform 0.2s;
+}
+
+.cart-card:hover {
+  transform: translateY(-3px);
+}
+
+.item-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #6d4f35;
+}
+
+.item-price {
+  color: #8c6a4a;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+/* Quantity Box */
+.qty-box {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.qty-btn {
+  background: #8c6a4a;
+  color: #fff;
+  border: none;
+  padding: 7px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background: #6d4f35;
+}
+
+.qty-input {
+  width: 60px;
+  text-align: center;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #c8b198;
+  background: #fff7ed;
+}
+
+.qty-warning {
+  font-size: 12px;
+  color: #cc0000;
+  margin-top: 4px;
+  text-align: center;
+}
+
+/* Buttons */
+.btn-brown {
+  background: #8c6a4a;
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-brown:hover {
+  background: #6d5035;
+}
+
+.btn-brown-outline {
+  padding: 10px 18px;
+  border: 2px solid #8c6a4a;
+  background: transparent;
+  color: #8c6a4a;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-brown-outline:hover {
+  background: #8c6a4a;
+  color: #fff;
+}
+
+.btn-danger-outline {
+  border: 2px solid #b04a4a;
+  background: transparent;
+  color: #b04a4a;
+  padding: 9px 12px;
+  border-radius: 10px;
+}
+
+.btn-danger-outline:hover {
+  background: #b04a4a;
+  color: #fff;
+}
+
+/* Fade-in Buy Now on hover */
+.cart-item .btn-brown {
+  opacity: 0;
+  transition: 0.2s;
+}
+
+.cart-item:hover .btn-brown {
+  opacity: 1;
+}
+
+/* Total Box */
+.total-box {
+  background: #fffaf3;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #d0b89c;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
